@@ -1,0 +1,258 @@
+
+==================================================
+1. MODELS/Feedback.cs
+==================================================
+
+using System;
+
+namespace Demo.Models
+{
+    public class Feedback
+    {
+        public string EnrollmentNo { get; set; }
+        public string StudentName { get; set; }
+        public string Department { get; set; }
+        public string Subject { get; set; }
+        public int Rating { get; set; }
+        public string Comments { get; set; }
+    }
+}
+
+
+==================================================
+2. CONTROLLERS/FeedbackController.cs
+==================================================
+
+using System.Collections.Generic;
+using System.Web.Mvc;
+using Demo.Models;
+
+namespace Demo.Controllers
+{
+    public class FeedbackController : Controller
+    {
+        static List<Feedback> feedbackList =
+            new List<Feedback>();
+
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        public ActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult Create(Feedback feedback)
+        {
+            feedbackList.Add(feedback);
+            return RedirectToAction("List");
+        }
+
+        public ActionResult List()
+        {
+            return View(feedbackList);
+        }
+    }
+}
+
+
+==================================================
+3. VIEWS/FEEDBACK/Create.cshtml
+==================================================
+
+@model Demo.Models.Feedback
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Student Feedback Form</h2>
+
+@Html.Partial("_StudentInfo")
+
+@using (Html.BeginForm())
+{
+    <table>
+        <tr>
+            <td>Enrollment No.</td>
+            <td>
+                @Html.TextBoxFor(m => m.EnrollmentNo,
+                    new { @Value = "92400103560" })
+            </td>
+        </tr>
+
+        <tr>
+            <td>Student Name</td>
+            <td>
+                @Html.TextBoxFor(m => m.StudentName,
+                    new { @Value = "Chandan Kumar" })
+            </td>
+        </tr>
+
+        <tr>
+            <td>Department</td>
+            <td>
+                @Html.TextBoxFor(m => m.Department,
+                    new { @Value = "CE" })
+            </td>
+        </tr>
+
+        <tr>
+            <td>Subject</td>
+            <td>
+                @Html.TextBoxFor(m => m.Subject,
+                    new { @Value = "CE" })
+            </td>
+        </tr>
+
+        <tr>
+            <td>Rating</td>
+            <td>
+                @Html.TextBoxFor(m => m.Rating)
+            </td>
+        </tr>
+
+        <tr>
+            <td>Comments</td>
+            <td>
+                @Html.TextBoxFor(m => m.Comments)
+            </td>
+        </tr>
+    </table>
+
+    <br />
+
+    <input type="submit" value="Submit Feedback" />
+}
+
+<br />
+
+@Html.ActionLink("Back to Home", "Index", "Feedback")
+
+
+==================================================
+4. VIEWS/FEEDBACK/Index.cshtml
+==================================================
+
+@{
+    ViewBag.Title = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Partial("_StudentInfo")
+
+<h2>Welcome to Student Feedback Portal</h2>
+
+<p>
+    @Html.ActionLink("Give Feedback", "Create", "Feedback")
+</p>
+
+<p>
+    @Html.ActionLink("View Feedback List", "List", "Feedback")
+</p>
+
+
+==================================================
+5. VIEWS/FEEDBACK/List.cshtml
+==================================================
+
+@model List<Demo.Models.Feedback>
+
+@{
+    ViewBag.Title = "Feedback List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Student Feedback List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Enrollment No.</th>
+        <th>Student Name</th>
+        <th>Department</th>
+        <th>Subject</th>
+        <th>Rating</th>
+        <th>Comments</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.EnrollmentNo</td>
+            <td>@item.StudentName</td>
+            <td>@item.Department</td>
+            <td>@item.Subject</td>
+            <td>@item.Rating</td>
+            <td>@item.Comments</td>
+        </tr>
+    }
+</table>
+
+<br />
+
+@Html.ActionLink("Give Another Feedback", "Create", "Feedback")
+
+<br />
+
+@Html.ActionLink("Back to Home", "Index", "Feedback")
+
+
+==================================================
+6. VIEWS/SHARED/_StudentInfo.cshtml
+==================================================
+
+<div>
+    <h2>Student Feedback Portal</h2>
+
+    <p>
+        Enrollment No.: 92400103560
+        <br />
+        Student Name: Chandan Kumar
+        <br />
+        Department: CE
+        <br />
+        Subject: CE
+    </p>
+
+    <p>Please provide your valuable feedback.</p>
+</div>
+
+
+==================================================
+7. APP_START/RouteConfig.cs
+==================================================
+
+using System.Web.Mvc;
+using System.Web.Routing;
+
+namespace Demo
+{
+    public class RouteConfig
+    {
+        public static void RegisterRoutes(
+            RouteCollection routes)
+        {
+            routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
+
+            routes.MapRoute(
+                name: "Default",
+                url: "{controller}/{action}/{id}",
+                defaults: new
+                {
+                    controller = "Feedback",
+                    action = "Index",
+                    id = UrlParameter.Optional
+                }
+            );
+        }
+    }
+}
+
+
+==================================================
+END OF PRACTICAL 7
+==================================================
